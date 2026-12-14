@@ -24,17 +24,33 @@ export default {
 
   /** @type {(fastify: import("fastify").FastifyInstance) => import("fastify").FastifyInstance} */
   FASTIFY_SERVER: (fastify) =>
-    // Required only if you want to process form submissions via POST requests.
-    fastify.addContentTypeParser(
-      "application/x-www-form-urlencoded",
-      { parseAs: "string" },
-      async (_request, body) => querystring.parse(body),
-    ),
+    fastify
+      // Fastify's default error handler sends the raw error message,
+      // which can leak internal details.
+      .setErrorHandler((error, request, _reply) => {
+        request.log.error(error);
+        return new Response(
+          process.env.NODE_ENV === "development"
+            ? `Internal Server Error: ${error.stack || error.message}`
+            : "Sorry, we couldn't process your request due to an unexpected error. Please try again in a moment.",
+          {
+            status: 500,
+          },
+        );
+      })
+      // Required only if you want to process form submissions via POST requests.
+      .addContentTypeParser(
+        "application/x-www-form-urlencoded",
+        { parseAs: "string" },
+        async (_request, body) => querystring.parse(body),
+      ),
 
   /** @type {() => import("fastify").FastifyServerOptions} */
   FASTIFY_SERVER_OPTIONS: () => ({
     // Log only errors in development to keep the console quiet.
-    logger: { level: process.env.NODE_ENV === "development" ? "error" : "info" },
+    logger: {
+      level: process.env.NODE_ENV === "development" ? "error" : "info",
+    },
   }),
 
   /** @type {() => import("@fastify/send").SendOptions} */
