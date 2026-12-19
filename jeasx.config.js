@@ -22,6 +22,22 @@ export default {
     loader: { ".woff2": "file" },
   }),
 
+  /** @type {() => import("bun").BuildConfig} */
+  BUN_SERVER_OPTIONS: () => ({
+    // Timestamp used for cache busting (see `src/components/Layout.jsx`).
+    define: { "process.env.BUILD_ID": `"${Date.now().toString(36)}"` },
+    // Load SVG files as strings (see `src/loader.d.ts`).
+    loader: { ".svg": "text" },
+    // Create sourcemaps for debugging only in development.
+    sourcemap: process.env.NODE_ENV === "development" && "inline",
+  }),
+
+  /** @type {() => import("bun").BuildConfig} */
+  BUN_BROWSER_OPTIONS: () => ({
+    // Emit fonts as files with content-hashed names (see `src/browser/index.css`).
+    loader: { ".woff2": "file" },
+  }),
+
   /** @type {(fastify: import("fastify").FastifyInstance) => import("fastify").FastifyInstance} */
   FASTIFY_SERVER: (fastify) =>
     fastify
