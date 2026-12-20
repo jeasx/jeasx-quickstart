@@ -15,10 +15,7 @@ export default function Layout({ title, description, children }) {
           <meta name="description" content={description} />
           <meta name="viewport" content="width=device-width" />
           <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
-          <link
-            rel="stylesheet"
-            href={`/index.css?v=${process.env.BUILD_ID}`}
-          />
+          <link rel="stylesheet" href={`/index.css?v=${process.env.BUILD_ID}`} />
           <script type="module" src={`/index.js?v=${process.env.BUILD_ID}`} />
           <title>{title} | Jeasx - JSX with ease</title>
         </head>
@@ -27,9 +24,8 @@ export default function Layout({ title, description, children }) {
           <footer>
             <h5>Jeasx - Quickstart</h5>
             <p>
-              Explore this sample app to get started with Jeasx quickly. Visit
-              the <a href="https://www.jeasx.dev">Jeasx website</a> to learn
-              more about the framework.
+              Explore this sample app to get started with Jeasx quickly. Visit the{" "}
+              <a href="https://www.jeasx.dev">Jeasx website</a> to learn more about the framework.
             </p>
           </footer>
         </body>

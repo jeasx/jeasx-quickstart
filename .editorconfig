@@ -1,0 +1,6 @@
+# This file is an example. Feel free to delete it.
+
+root = true
+
+[*]
+max_line_length = 100

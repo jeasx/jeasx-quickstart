@@ -48,14 +48,14 @@ jeasx.config.js          # Optional settings for esbuild and Fastify
 
 Only files with **square brackets** in their name are routes. Everything else is a normal module you can import.
 
-| File                     | Matches                                 |
-| ------------------------ | --------------------------------------- |
-| `src/[index].jsx`        | `/`                                     |
-| `src/about/[index].jsx`  | `/about`                                |
-| `src/[contact].jsx`      | `/contact`                              |
-| `src/[...path].jsx`      | any path not matched by a more specific route |
-| `src/[404].jsx`          | fallback when nothing else matches      |
-| `src/[...guard].js`      | runs before every route in its folder   |
+| File                    | Matches                                       |
+| ----------------------- | --------------------------------------------- |
+| `src/[index].jsx`       | `/`                                           |
+| `src/about/[index].jsx` | `/about`                                      |
+| `src/[contact].jsx`     | `/contact`                                    |
+| `src/[...path].jsx`     | any path not matched by a more specific route |
+| `src/[404].jsx`         | fallback when nothing else matches            |
+| `src/[...guard].js`     | runs before every route in its folder         |
 
 A route exports a default function. It receives `request` and `reply` (from [Fastify](https://fastify.dev)) and returns JSX, a string or JSON:
 
@@ -71,12 +71,12 @@ See the [routes documentation](https://www.jeasx.dev/routes) for details, includ
 
 ## Scripts
 
-| Command         | What it does                                      |
-| --------------- | ------------------------------------------------- |
-| `npm run dev`   | Start the dev server, rebuilds on file changes    |
-| `npm run build` | Build the app for production into `dist/`         |
-| `npm start`     | Run the production build                          |
-| `npm run clean` | Remove build output                               |
+| Command         | What it does                                   |
+| --------------- | ---------------------------------------------- |
+| `npm run dev`   | Start the dev server, rebuilds on file changes |
+| `npm run build` | Build the app for production into `dist/`      |
+| `npm start`     | Run the production build                       |
+| `npm run clean` | Remove build output                            |
 
 ## Deployment
 

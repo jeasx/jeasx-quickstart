@@ -25,4 +25,3 @@ export default function CuisineFilter({ cuisines, selected }) {
     </nav>
   );
 }
-
