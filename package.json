@@ -8,7 +8,7 @@
     "clean": "jeasx clean"
   },
   "dependencies": {
-    "jeasx": "3.3.0"
+    "jeasx": "3.4.0"
   },
   "allowScripts": {
     "esbuild": true
