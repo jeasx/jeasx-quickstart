@@ -8,8 +8,6 @@ COPY --chown=node:node package.json ./
 RUN npm install --omit=dev && npm cache clean --force
 COPY --chown=node:node . ./
 
-# Libraries like React check NODE_ENV and otherwise load their slower development builds.
-ENV NODE_ENV=production
 RUN node --run build
 
 # Uses the example health route ("src/[health].json"). Keep that route or remove this check. wget ships with Alpine.
